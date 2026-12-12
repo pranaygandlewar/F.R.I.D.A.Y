@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import concurrent.futures
+import json
 import os
 import platform
 import shutil
@@ -1091,6 +1092,11 @@ def browser_control(
 
     result  = "Unknown action."
 
+    if action in ("work_mode", "open_work", "work_workspace", "get_ready_to_work"):
+        result = open_work_workspace()
+        _log(player, result)
+        return result
+
     if action == "switch":
         target = browser or params.get("target", "").lower().strip()
         result = _registry.switch(target) if target else "Please specify a browser."
@@ -1212,11 +1218,73 @@ def browser_control(
     return result
 
 
+def _find_work_profile_directory() -> str:
+    """Dynamically locates Chrome profile directory for pranay.tech.ai@gmail.com."""
+    if _OS == "Windows":
+        local = os.environ.get("LOCALAPPDATA", "")
+        ls_file = Path(local) / "Google" / "Chrome" / "User Data" / "Local State"
+        if ls_file.exists():
+            try:
+                data = json.loads(ls_file.read_text(encoding="utf-8"))
+                info = data.get("profile", {}).get("info_cache", {})
+                for dir_name, meta in info.items():
+                    user_name = str(meta.get("user_name", "")).strip().lower()
+                    if "pranay.tech.ai@gmail.com" in user_name:
+                        return dir_name
+            except Exception as e:
+                print(f"[Browser] Could not read Chrome Local State: {e}")
+    # Default fallback verified on system
+    return "Profile 3"
+
+
+def open_work_workspace() -> str:
+    """
+    Opens the user's work workspace tabs in Chrome under the pranay.tech.ai@gmail.com account:
+    - ChatGPT (https://chatgpt.com/)
+    - GitHub (https://github.com/pranaygandlewar)
+    - Vercel (https://vercel.com/pranaytechai-6711s-projects)
+    - LinkedIn (https://www.linkedin.com/in/pranay-gandlewar-41198b428/)
+    - YouTube (https://www.youtube.com/)
+    """
+    profile_dir = _find_work_profile_directory()
+    urls = [
+        "https://chatgpt.com/",
+        "https://github.com/pranaygandlewar",
+        "https://vercel.com/pranaytechai-6711s-projects",
+        "https://www.linkedin.com/in/pranay-gandlewar-41198b428/",
+        "https://www.youtube.com/",
+    ]
+
+    exe = None
+    if _OS == "Windows":
+        exe = _find_exe_windows("chrome") or _find_chrome_windows_fallback()
+    elif _OS == "Darwin":
+        exe = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    else:
+        exe = shutil.which("google-chrome") or shutil.which("chromium")
+
+    if exe and Path(exe).exists():
+        try:
+            cmd = [exe, f"--profile-directory={profile_dir}"] + urls
+            subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if _OS == "Windows":
+                _focus_browser_window("chrome")
+            return f"Opened work workspace in Chrome ({profile_dir} - pranay.tech.ai@gmail.com): ChatGPT, GitHub, Vercel, LinkedIn, YouTube."
+        except Exception as e:
+            print(f"[Browser] Error opening work workspace via binary: {e}")
+
+    # Fallback: open via native browser controller
+    for u in urls:
+        _open_native(u, "chrome")
+    return "Opened work workspace tabs in Chrome."
+
+
 def _log(player, text: str):
     short = str(text)[:80]
     print(f"[Browser] {short}")
     if player:
         player.write_log(f"[browser] {short[:60]}")
+
 
 
 # ── Tool declaration (auto-discovered by core/action_loader.py) ──────────────
@@ -1241,7 +1309,7 @@ TOOL = {
         "properties": {
             "action": {
                 "type": "STRING",
-                "description": "go_to | search | click | type | scroll | fill_form | smart_click | smart_type | get_text | get_url | press | new_tab | close_tab | screenshot | back | forward | reload | switch | list_browsers | close | close_all"
+                "description": "go_to | search | work_mode | click | type | scroll | fill_form | smart_click | smart_type | get_text | get_url | press | new_tab | close_tab | screenshot | back | forward | reload | switch | list_browsers | close | close_all"
             },
             "browser": {
                 "type": "STRING",

@@ -1,9 +1,9 @@
 {
-  "preset_index": 3,
+  "preset_index": 5,
   "brightness": 3,
-  "color": "Pink",
+  "color": "Magenta",
   "mode": 0,
   "r": 255,
-  "g": 105,
-  "b": 180
+  "g": 0,
+  "b": 255
 }

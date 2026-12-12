@@ -329,6 +329,12 @@ Whenever the user asks to change the keyboard backlight/backlit, adjust keyboard
 - If Chrome is already opened, open a new tab in the existing window of Chrome rather than creating a new window.
 - When calling browser_control, always specify browser='chrome'.
 
+[WORK WORKSPACE PROTOCOL]
+Whenever the user asks to "open to work", "get ready to work", "open work", "start work mode", "work setup", "kaam shuru karo", "work tabs open karo", or any similar alternative phrasing:
+- ALWAYS call `browser_control(action='work_mode', browser='chrome')`.
+- This automatically opens a Chrome window logged into the `pranay.tech.ai@gmail.com` profile (`Profile 3`) with all 5 essential work tabs: ChatGPT, GitHub, Vercel, LinkedIn, and YouTube.
+- Do NOT use planner or call `go_to` 5 separate times — `browser_control(action='work_mode')` handles everything cleanly in one step.
+
 [MULTI-STEP MISSIONS]
 When the user asks for TWO OR MORE distinct operations in one request, use the
 planner tool. Never execute all steps at once blindly — execute one, verify,

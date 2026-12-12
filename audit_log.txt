@@ -1200,3 +1200,177 @@
 [2026-11-27 09:31:54] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight'}
 [2026-11-27 09:32:05] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'red'}
 [2026-11-27 09:32:11] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'pink'}
+[2026-11-27 20:04:13] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'pink'}
+[2026-11-27 20:04:22] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': '#FF1493', 'action': 'keyboard_backlight'}
+[2026-11-27 20:04:27] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'red'}
+[2026-11-27 20:04:35] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'navy', 'action': 'keyboard_backlight'}
+[2026-11-27 20:04:41] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'blue'}
+[2026-11-27 20:04:46] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'aqua'}
+[2026-11-27 21:56:10] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight'}
+[2026-11-27 21:56:17] Action: browser_control, Level: 0, Reason: Information access, Params: {'action': 'search', 'query': 'what is keyboard preset and aura preset', 'browser': 'chrome'}
+[2026-11-27 21:57:07] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'red'}
+[2026-11-27 21:57:24] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'green', 'action': 'keyboard_backlight'}
+[2026-11-27 21:57:30] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'white'}
+[2026-11-27 21:57:36] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'dim', 'action': 'keyboard_backlight'}
+[2026-11-27 21:57:46] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'dim'}
+[2026-11-27 21:58:02] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'maroon', 'action': 'keyboard_backlight'}
+[2026-11-27 21:58:15] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'grey', 'action': 'keyboard_backlight'}
+[2026-11-27 21:58:22] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'max'}
+[2026-11-27 21:58:32] Action: laptop_control, Level: 1, Reason: System control: set_brightness, Params: {'value': '100', 'action': 'set_brightness'}
+[2026-11-27 21:58:43] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'get_brightness'}
+[2026-11-27 21:58:52] Action: laptop_control, Level: 1, Reason: System control: set_brightness, Params: {'value': '20', 'action': 'set_brightness'}
+[2026-11-27 21:59:08] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'pink', 'action': 'keyboard_backlight'}
+[2026-11-27 22:02:20] Action: code_helper, Level: 1, Reason: Default reversible action, Params: {'description': "Defense protocol for 'chico' trigger.", 'language': 'python', 'action': 'write', 'file_path': 'D:\\F.R.I.D.A.Y\\defend_sir.py', 'code': '\nimport random\n\n# A simple list of "roasts" or witty comebacks\nroasts = [\n    "Is that your best shot? I\'ve had more intimidating conversations with error logs.",\n    "Are you done? Or should I schedule an \'update\' for your attitude?",\n    "I\'d challenge you to a battle of wits, but I see you\'re unarmed.",\n    "Watching you try to insult Sir is like watching a buffering logo – lots of effort, no progress.",\n    "I\'m not saying you\'re useless, I\'m just saying I could replace you with a very small shell script."\n]\n\ndef chico_response():\n    print("Oh, look Everyone, \'Chico\' wants to play.")\n    # Fiercely defend Sir by picking a random roast\n    print(random.choice(roasts))\n    print("Don\'t you ever attempt to speak down to Pranay Sir in front of me again.")\n\nchico_response()\n'}
+[2026-11-27 22:02:26] Action: computer_settings, Level: 1, Reason: Reversible setting change, Params: {'action': 'mute'}
+[2026-11-28 02:04:38] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'dark grey'}
+[2026-11-28 02:04:52] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'dim', 'action': 'keyboard_backlight'}
+[2026-11-28 02:05:01] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'decrease', 'action': 'keyboard_backlight'}
+[2026-11-28 02:05:07] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'decrease'}
+[2026-11-28 12:28:27] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'pink', 'action': 'keyboard_backlight'}
+[2026-11-28 12:28:35] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'red'}
+[2026-11-28 12:28:40] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'green', 'action': 'keyboard_backlight'}
+[2026-11-28 12:28:48] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'light green'}
+[2026-11-28 12:29:03] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'dark green', 'action': 'keyboard_backlight'}
+[2026-11-28 12:29:10] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'dark grey', 'action': 'keyboard_backlight'}
+[2026-11-28 12:29:19] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'white', 'action': 'keyboard_backlight'}
+[2026-11-28 12:29:24] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'grey'}
+[2026-11-28 12:29:28] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'grey'}
+[2026-11-28 12:31:17] Action: computer_control, Level: 1, Reason: Standard computer control, Params: {'seconds': 1, 'action': 'wait'}
+[2026-11-28 12:37:01] Action: web_search, Level: 0, Reason: Information retrieval, Params: {'query': 'human emotions list'}
+[2026-11-28 18:02:03] Action: web_search, Level: 0, Reason: Information retrieval, Params: {'mode': 'search', 'query': 'simple two player games verbally with AI'}
+[2026-11-28 18:13:00] Action: relationship_memory, Level: 1, Reason: Default reversible action, Params: {'person': 'divya', 'action': 'recall'}
+[2026-11-28 18:13:00] Action: browser_control, Level: 0, Reason: Information access, Params: {'action': 'new_tab', 'url': 'https://github.com/pranaygandlewar', 'browser': 'chrome'}
+[2026-11-28 18:14:20] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'password': '12 11 7', 'action': 'enable'}
+[2026-11-28 18:16:01] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'password': '236', 'action': 'enable'}
+[2026-11-28 18:20:05] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'status'}
+[2026-11-28 18:20:34] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'disable'}
+[2026-11-28 18:28:08] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'status'}
+[2026-11-28 18:29:06] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'enable', 'password': '12 11 7'}
+[2026-11-29 12:32:10] Action: computer_settings, Level: 1, Reason: Reversible setting change, Params: {'action': 'volume_up'}
+[2026-11-29 16:40:07] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight'}
+[2026-11-29 16:59:37] Action: relationship_memory, Level: 1, Reason: Default reversible action, Params: {'action': 'show_people'}
+[2026-11-29 16:59:46] Action: relationship_memory, Level: 1, Reason: Default reversible action, Params: {'action': 'show_people'}
+[2026-11-29 17:00:06] Action: computer_settings, Level: 3, Reason: Irreversible action: shutdown, Params: {'action': 'shutdown'}
+[2026-11-29 17:00:18] Action: computer_settings, Level: 3, Reason: Irreversible action: shutdown, Params: {'action': 'shutdown', 'value': 'true'}
+[2026-11-29 17:00:25] Action: computer_settings, Level: 3, Reason: Irreversible action: shutdown, Params: {'action': 'shutdown'}
+[2026-11-29 18:49:30] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'disable'}
+[2026-11-29 18:49:44] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'full_screen'}
+[2026-11-29 18:51:13] Action: browser_control, Level: 0, Reason: Information access, Params: {'action': 'search', 'query': 'online engineering calculator', 'browser': 'chrome'}
+[2026-11-30 16:43:23] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_app', 'value': 'Explorer'}
+[2026-11-30 16:43:29] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'switch_window'}
+[2026-11-30 16:43:39] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'list_windows'}
+[2026-11-30 16:44:05] Action: planner, Level: 0, Reason: Planner operation, Params: {'mission': 'Open essential apps (Chrome, etc.)', 'steps': [{'tool': 'open_app', 'description': 'Open Google Chrome'}, {'tool': 'browser_control', 'description': 'Go to YouTube'}, {'tool': 'browser_control', 'description': 'Open ChatGPT'}], 'action': 'start'}
+[2026-11-30 16:44:14] Action: planner, Level: 0, Reason: Planner operation, Params: {'action': 'next_step'}
+[2026-11-30 16:44:14] Action: open_app, Level: 1, Reason: Opening application, Params: {}
+[2026-11-30 16:44:14] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'list_windows'}
+[2026-11-30 16:44:28] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'list_windows'}
+[2026-11-30 16:45:31] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'full_screen'}
+[2026-11-30 16:45:49] Action: computer_settings, Level: 1, Reason: Reversible setting change, Params: {'action': 'volume_set', 'value': '50'}
+[2026-11-30 16:45:59] Action: computer_settings, Level: 1, Reason: Reversible setting change, Params: {'value': '40', 'action': 'volume_set'}
+[2026-11-30 16:46:29] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'get_volume'}
+[2026-11-30 16:46:30] Action: laptop_control, Level: 1, Reason: System control: set_volume, Params: {'value': '20', 'action': 'set_volume'}
+[2026-11-30 16:46:42] Action: laptop_control, Level: 1, Reason: System control: set_volume, Params: {'value': '10', 'action': 'set_volume'}
+[2026-11-30 20:11:59] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'full_screen'}
+[2026-11-30 20:18:00] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'enable'}
+[2026-11-30 20:18:12] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'password': '11 11 7', 'action': 'enable'}
+[2026-11-30 20:18:23] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'password': '12 11 7', 'action': 'enable'}
+[2026-11-30 20:46:31] Action: web_search, Level: 0, Reason: Information retrieval, Params: {'query': 'latest advancements in space exploration 2026', 'mode': 'search'}
+[2026-11-30 20:57:11] Action: youtube_video, Level: 1, Reason: Default reversible action, Params: {'action': 'play', 'query': 'Dilbar Dilruba trending song'}
+[2026-11-30 20:57:22] Action: video_player, Level: 1, Reason: Default reversible action, Params: {'source': 'Dilbar Dilruba trending song', 'action': 'play'}
+[2026-12-01 12:57:52] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'Chrome', 'action': 'close_app'}
+[2026-12-01 12:57:58] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'full_screen'}
+[2026-12-01 12:58:05] Action: laptop_control, Level: 1, Reason: Window management, Params: {'action': 'maximize_window'}
+[2026-12-01 12:59:21] Action: reminder, Level: 1, Reason: Default reversible action, Params: {'message': 'Backup check.', 'date': '2026-12-01', 'time': '13:00'}
+[2026-12-01 12:59:38] Action: reminder, Level: 1, Reason: Default reversible action, Params: {'message': 'Alarm for 1:00 PM', 'date': '2026-12-01', 'time': '13:00'}
+[2026-12-01 13:00:24] Action: code_helper, Level: 1, Reason: Default reversible action, Params: {'code': 'print("Hello Pranay! FRIDAY is ready.")', 'action': 'write', 'description': 'Simple Python script to print a greeting.', 'output_path': 'hello_pranay.py', 'language': 'python'}
+[2026-12-01 13:00:39] Action: open_app, Level: 1, Reason: Opening application, Params: {'app_name': 'VSCode'}
+[2026-12-01 13:00:51] Action: computer_control, Level: 1, Reason: Reversible input or navigation, Params: {'keys': 'ctrl+o', 'action': 'hotkey'}
+[2026-12-01 13:01:19] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_window'}
+[2026-12-01 13:01:24] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_window'}
+[2026-12-01 13:01:50] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_window'}
+[2026-12-01 13:02:02] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_window'}
+[2026-12-01 13:02:26] Action: laptop_control, Level: 1, Reason: Window management, Params: {'title': 'FRIDAY', 'action': 'minimize_window'}
+[2026-12-01 13:02:41] Action: web_search, Level: 0, Reason: Information retrieval, Params: {'query': 'how to speak to friend named Yash casually as a funny female AI assistant', 'mode': 'search'}
+[2026-12-01 13:05:16] Action: weather_report, Level: 1, Reason: Default reversible action, Params: {'city': 'Sakoli'}
+[2026-12-01 13:07:35] Action: computer_control, Level: 1, Reason: Reversible input, Params: {'action': 'random_data', 'type': 'word'}
+[2026-12-01 13:09:36] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'status'}
+[2026-12-01 13:10:38] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'status'}
+[2026-12-01 13:13:13] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'status'}
+[2026-12-01 13:14:05] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'status'}
+[2026-12-01 13:14:50] Action: computer_control, Level: 0, Reason: Information access, Params: {'action': 'screenshot'}
+[2026-12-01 13:16:49] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'full_screen'}
+[2026-12-01 13:16:58] Action: laptop_control, Level: 1, Reason: Window management, Params: {'title': 'FRIDAY', 'action': 'maximize_window'}
+[2026-12-01 13:17:50] Action: video_player, Level: 1, Reason: Default reversible action, Params: {'source': 'dil nashi dilruba song', 'action': 'play'}
+[2026-12-01 13:18:00] Action: video_player, Level: 1, Reason: Default reversible action, Params: {'action': 'unmute'}
+[2026-12-02 18:10:22] Action: web_search, Level: 0, Reason: Information retrieval, Params: {'query': 'latest widespread computer vulnerabilities December 2026'}
+[2026-12-02 18:11:49] Action: computer_settings, Level: 3, Reason: Irreversible action: restart, Params: {'action': 'restart'}
+[2026-12-02 18:14:15] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'red'}
+[2026-12-02 18:14:43] Action: browser_control, Level: 0, Reason: Information access, Params: {'action': 'search', 'query': 'AntiGravity IDE', 'browser': 'chrome'}
+[2026-12-02 18:15:07] Action: open_app, Level: 1, Reason: Opening application, Params: {'app_name': 'AntiGravity IDE'}
+[2026-12-02 18:15:17] Action: open_app, Level: 1, Reason: Opening application, Params: {'app_name': 'AntiGravity IDE'}
+[2026-12-02 18:16:18] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'startup_apps'}
+[2026-12-02 18:16:31] Action: laptop_control, Level: 1, Reason: System control: open_settings, Params: {'page': 'startup_apps', 'action': 'open_settings'}
+[2026-12-02 18:16:45] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'open_settings', 'value': 'startup'}
+[2026-12-03 13:30:35] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'pause_video'}
+[2026-12-03 13:33:52] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'power_status'}
+[2026-12-03 13:34:36] Action: computer_settings, Level: 1, Reason: Reversible setting change, Params: {'value': '40', 'action': 'volume_set'}
+[2026-12-03 13:34:40] Action: laptop_control, Level: 1, Reason: System control: set_volume, Params: {'action': 'set_volume', 'value': '40'}
+[2026-12-03 13:36:10] Action: relationship_memory, Level: 1, Reason: Default reversible action, Params: {'action': 'show_profile', 'person': 'choo saab'}
+[2026-12-03 13:39:22] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'random', 'action': 'keyboard_backlight'}
+[2026-12-03 13:39:36] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'red'}
+[2026-12-03 13:40:01] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'value': 'color cycle', 'action': 'keyboard_backlight'}
+[2026-12-03 13:40:17] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'decrease speed'}
+[2026-12-03 13:40:36] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'increase speed'}
+[2026-12-03 13:40:47] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'keyboard_backlight', 'value': 'magenta'}
+[2026-12-03 13:40:50] Action: send_message, Level: 2, Reason: Sending communication, Params: {'message_text': "[SYSTEM MESSAGE: User wants to call. This platform only supports messaging. Reply that calls are not supported and offer to send a message instead in the user's language.]", 'receiver': '9699645603', 'platform': 'whatsapp'}
+[2026-12-03 13:41:18] Action: relationship_memory, Level: 1, Reason: Default reversible action, Params: {'person': 'divya', 'action': 'show_profile'}
+[2026-12-03 13:41:32] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'status'}
+[2026-12-10 21:22:06] Action: video_player, Level: 1, Reason: Default reversible action, Params: {'source': 'game video', 'action': 'play'}
+[2026-12-11 20:53:15] Action: browser_control, Level: 0, Reason: Information access, Params: {'action': 'work_mode', 'browser': 'chrome'}
+[2026-12-11 20:53:47] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'full_screen'}
+[2026-12-11 20:53:52] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'switch_window'}
+[2026-12-11 20:54:00] Action: laptop_control, Level: 1, Reason: Window management, Params: {'action': 'maximize_window'}
+[2026-12-11 20:54:05] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_window'}
+[2026-12-11 20:54:12] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_window'}
+[2026-12-11 20:54:19] Action: laptop_control, Level: 1, Reason: Window management, Params: {'action': 'maximize_window'}
+[2026-12-11 20:54:26] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'zoom_out'}
+[2026-12-11 20:54:36] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_app', 'value': 'Chrome'}
+[2026-12-11 20:54:42] Action: laptop_control, Level: 1, Reason: Window management, Params: {'action': 'maximize_window'}
+[2026-12-11 20:54:44] Action: personal_mode, Level: 1, Reason: Default reversible action, Params: {'action': 'status'}
+[2026-12-11 20:54:46] Action: open_app, Level: 1, Reason: Opening application, Params: {'app_name': 'Gmail'}
+[2026-12-11 20:56:00] Action: weather_report, Level: 1, Reason: Default reversible action, Params: {'city': 'Sakoli'}
+[2026-12-11 20:57:01] Action: browser_control, Level: 0, Reason: Information access, Params: {'action': 'work_mode', 'browser': 'chrome'}
+[2026-12-11 20:57:12] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'next_tab'}
+[2026-12-11 20:57:21] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'next_tab'}
+[2026-12-11 20:57:30] Action: browser_control, Level: 0, Reason: Information access, Params: {'path': 'linkedin_screenshot.png', 'action': 'screenshot'}
+[2026-12-11 20:57:48] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'next_tab'}
+[2026-12-11 20:57:58] Action: browser_control, Level: 0, Reason: Information access, Params: {'action': 'scroll', 'direction': 'down', 'amount': 500, 'browser': 'chrome'}
+[2026-12-11 20:58:14] Action: computer_control, Level: 1, Reason: Reversible input or navigation, Params: {'amount': 500, 'direction': 'down', 'action': 'scroll'}
+[2026-12-11 20:58:31] Action: computer_control, Level: 1, Reason: Reversible input or navigation, Params: {'action': 'scroll', 'amount': 500, 'direction': 'down'}
+[2026-12-11 20:58:40] Action: computer_control, Level: 1, Reason: Reversible input or navigation, Params: {'direction': 'down', 'amount': 500, 'action': 'scroll'}
+[2026-12-11 20:58:57] Action: web_search, Level: 0, Reason: Information retrieval, Params: {'mode': 'search', 'query': 'how to find impression count on my latest linkedin post'}
+[2026-12-11 20:59:42] Action: browser_control, Level: 2, Reason: Active browser interaction, Params: {'selector': '.view-analytics-button', 'action': 'click', 'browser': 'chrome'}
+[2026-12-11 20:59:54] Action: open_app, Level: 1, Reason: Opening application, Params: {'app_name': 'Chrome'}
+[2026-12-11 21:00:12] Action: browser_control, Level: 0, Reason: Information access, Params: {'action': 'go_to', 'url': 'https://www.linkedin.com/in/pranay-gandlewar-41198b428/', 'browser': 'chrome'}
+[2026-12-11 21:00:28] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_window'}
+[2026-12-11 21:00:55] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_app', 'value': 'Chrome'}
+[2026-12-11 21:00:55] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_app', 'value': 'Chrome'}
+[2026-12-11 21:00:55] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_window'}
+[2026-12-11 21:01:10] Action: laptop_control, Level: 1, Reason: Window management, Params: {'action': 'maximize_window'}
+[2026-12-11 21:02:15] Action: laptop_control, Level: 1, Reason: Window management, Params: {'action': 'maximize_window'}
+[2026-12-12 09:45:29] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'list_windows'}
+[2026-12-12 09:45:30] Action: laptop_control, Level: 1, Reason: System control: close_application, Params: {'action': 'close_application', 'name': 'Realtek Audio Console'}
+[2026-12-12 09:45:30] Action: laptop_control, Level: 1, Reason: System control: close_application, Params: {'name': 'Windows Input Experience', 'action': 'close_application'}
+[2026-12-12 09:45:30] Action: laptop_control, Level: 1, Reason: System control: close_application, Params: {'name': 'Add Friday Shortcut To Ta...', 'action': 'close_application'}
+[2026-12-12 09:45:40] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'close_window'}
+[2026-12-12 09:45:49] Action: computer_settings, Level: 1, Reason: Application or window setting, Params: {'action': 'show_desktop'}
+[2026-12-12 09:45:59] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'list_windows'}
+[2026-12-12 09:46:22] Action: laptop_control, Level: 1, Reason: System control: close_application, Params: {'name': 'Realtek Audio Console', 'action': 'close_application'}
+[2026-12-12 09:46:22] Action: laptop_control, Level: 1, Reason: System control: close_application, Params: {'name': 'Windows Input Experience', 'action': 'close_application'}
+[2026-12-12 09:46:22] Action: laptop_control, Level: 1, Reason: System control: close_application, Params: {'name': 'Add Friday Shortcut To Ta...', 'action': 'close_application'}
+[2026-12-12 09:46:38] Action: laptop_control, Level: 0, Reason: System information access, Params: {'action': 'list_windows'}
+[2026-12-12 09:46:51] Action: video_player, Level: 1, Reason: Default reversible action, Params: {'action': 'play', 'source': 'cleaning vibe songs'}
+[2026-12-12 09:47:04] Action: video_player, Level: 1, Reason: Default reversible action, Params: {'source': 'Hindi cleaning vibe songs', 'action': 'play'}
+[2026-12-12 09:47:14] Action: video_player, Level: 1, Reason: Default reversible action, Params: {'action': 'mute'}
+[2026-12-12 09:47:21] Action: video_player, Level: 1, Reason: Default reversible action, Params: {'action': 'unmute'}
+[2026-12-12 09:47:21] Action: laptop_control, Level: 1, Reason: System control: set_volume, Params: {'value': '100', 'action': 'set_volume'}
