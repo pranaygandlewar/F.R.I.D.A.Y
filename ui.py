@@ -82,8 +82,8 @@ def _read_full_config() -> dict:
 
 # Single source of truth for the release name — the window title, the header
 # badge and the readme must never disagree again.
-APP_VERSION  = "MARK 20"
-APP_PROTOCOL = APP_VERSION.split()[-1]
+APP_VERSION  = "FRIDAY v2"
+APP_PROTOCOL = "V2"
 
 _DEFAULT_W, _DEFAULT_H = 980, 700
 _MIN_W,     _MIN_H     = 820, 580
@@ -1070,6 +1070,7 @@ class NeuralNetWidget(QWidget):
         "web_search":       "web",
         "browser_control":  "browser",
         "screen_process":   "vision",
+        "skydive":          "vision",
         "save_memory":      "memory",
         "recall_memory":    "memory",
         "undo":             "log_mem",
@@ -3532,6 +3533,157 @@ class RemoteKeyOverlay(QWidget):
         self.closed.emit()
 
 
+class FridayDetailsOverlay(QWidget):
+    """Compact system dossier overlay summarizing every FRIDAY v2 capability."""
+
+    closed = pyqtSignal()
+
+    _OW, _OH = 620, 500
+
+    _SECTIONS: list[tuple[str, str]] = [
+        (
+            "SKYDIVE DESKTOP AGENT",
+            "Live cross-app GUI automation (act), visual screen pointers/boxes/notes (guide, point, highlight), "
+            "continuous desktop streaming (watch_screen), DPI-safe clicking, Esc×2 kill switch, physical mouse "
+            "takeover detection & high-stakes confirmation gates."
+        ),
+        (
+            "LIVE NEURAL NETWORK",
+            "5-layer code & process architecture (INPUT → CORE → MODULES → PROCESSES → OUTPUT) below HUD with "
+            "maximize/restore, node hover inspection, live PID/CPU/RAM/threads telemetry & voice control "
+            "('bring/hide/analyze neural network')."
+        ),
+        (
+            "WORK WORKSPACE & CHROME",
+            "Say 'open to work' or 'get ready to work' to launch Chrome (pranay.tech.ai@gmail.com / Profile 3) "
+            "with ChatGPT, GitHub, Vercel, LinkedIn & YouTube; plus Chrome navigation & web search."
+        ),
+        (
+            "ASUS AURA & KEYBOARD BACKLIT",
+            "Direct ACPI hardware control for brightness levels 0–3 (low, dim, medium, max, off), all named RGB "
+            "colors, hex (#FF00AA), rgb(r,g,b), and modes (Static, Breathing, Rainbow, Strobe)."
+        ),
+        (
+            "VOICE, EXPRESSION & LOYALTY",
+            "Real-time Gemini Live female voice with viseme lip-sync & EchoGuard barge-in; human sounds "
+            "(cry, laugh, cough, sigh) & communication styles on command; permanent loyal roasting defense."
+        ),
+        (
+            "VISION, MEDIA, FILES & CORE",
+            "Live webcam & screen capture, HUD video player, Windows/laptop hardware controls, multi-step "
+            "planner, file manager & code/dev agent, long-term memory, reminders, dashboard, EDITH & undo."
+        ),
+    ]
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.setStyleSheet(f"""
+            FridayDetailsOverlay {{
+                background: rgba(0, 6, 14, 0.96);
+                border: 1px solid {C.BORDER_B};
+                border-radius: 12px;
+            }}
+        """)
+
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(18, 14, 18, 14)
+        lay.setSpacing(8)
+
+        # Header row
+        hdr_row = QHBoxLayout()
+        title = QLabel("◈  FRIDAY v2  —  SYSTEM DETAILS")
+        title.setFont(QFont("Courier New", 11, QFont.Weight.Bold))
+        title.setStyleSheet(f"color: {C.PRI}; background: transparent;")
+        hdr_row.addWidget(title)
+        hdr_row.addStretch()
+
+        ver_tag = QLabel("BUILD v2.0  ·  ALL SYSTEMS ACTIVE")
+        ver_tag.setFont(QFont("Courier New", 7, QFont.Weight.Bold))
+        ver_tag.setStyleSheet(
+            f"color: {C.GREEN}; background: {C.PANEL2}; border: 1px solid {C.BORDER_A}; "
+            f"border-radius: 4px; padding: 2px 6px;"
+        )
+        hdr_row.addWidget(ver_tag)
+        hdr_row.addSpacing(8)
+
+        x_btn = QPushButton("✕")
+        x_btn.setFixedSize(24, 24)
+        x_btn.setFont(QFont("Courier New", 10, QFont.Weight.Bold))
+        x_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        x_btn.setStyleSheet(f"""
+            QPushButton {{
+                color: {C.TEXT_DIM}; background: transparent;
+                border: 1px solid {C.BORDER}; border-radius: 4px;
+            }}
+            QPushButton:hover {{ color: {C.PRI}; border-color: {C.PRI}; }}
+        """)
+        x_btn.clicked.connect(self._do_close)
+        hdr_row.addWidget(x_btn)
+        lay.addLayout(hdr_row)
+
+        sep = QFrame()
+        sep.setFrameShape(QFrame.Shape.HLine)
+        sep.setStyleSheet(f"color: {C.BORDER};")
+        lay.addWidget(sep)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setStyleSheet("background: transparent;")
+
+        body = QWidget()
+        body.setStyleSheet("background: transparent;")
+        bl = QVBoxLayout(body)
+        bl.setContentsMargins(2, 2, 6, 2)
+        bl.setSpacing(7)
+
+        for heading, desc in self._SECTIONS:
+            card = QFrame()
+            card.setStyleSheet(
+                f"QFrame {{ background: {C.PANEL2}; border: 1px solid {C.BORDER_A}; "
+                f"border-radius: 6px; }}"
+            )
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(10, 7, 10, 7)
+            cl.setSpacing(2)
+
+            hl = QLabel(f"▸ {heading}")
+            hl.setFont(QFont("Courier New", 8, QFont.Weight.Bold))
+            hl.setStyleSheet(f"color: {C.PRI}; background: transparent; border: none;")
+            cl.addWidget(hl)
+
+            dl = QLabel(desc)
+            dl.setWordWrap(True)
+            dl.setFont(QFont("Courier New", 8))
+            dl.setStyleSheet(f"color: {C.TEXT_MED}; background: transparent; border: none;")
+            cl.addWidget(dl)
+
+            bl.addWidget(card)
+
+        bl.addStretch()
+        scroll.setWidget(body)
+        lay.addWidget(scroll, stretch=1)
+
+        close_btn = QPushButton("CLOSE  DETAILS")
+        close_btn.setFixedHeight(28)
+        close_btn.setFont(QFont("Courier New", 8, QFont.Weight.Bold))
+        close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        close_btn.setStyleSheet(f"""
+            QPushButton {{
+                color: {C.PRI}; background: {C.PANEL2};
+                border: 1px solid {C.BORDER_B}; border-radius: 4px;
+            }}
+            QPushButton:hover {{ background: {C.PRI_GHO}; border-color: {C.PRI}; }}
+        """)
+        close_btn.clicked.connect(self._do_close)
+        lay.addWidget(close_btn)
+
+    def _do_close(self) -> None:
+        self.hide()
+        self.closed.emit()
+
+
 class MainWindow(QMainWindow):
     _log_sig        = pyqtSignal(str)
     _state_sig      = pyqtSignal(str)
@@ -3590,10 +3742,14 @@ class MainWindow(QMainWindow):
         self.on_push_to_talk   = None   # callable: (enable: bool) -> str scope
         self.ptt_hold          = None   # callable: (held: bool) -> None — windowed chord
         self.wake_get_state    = None   # callable: () -> dict {enabled, awake, ready}
+        self.on_start_screen_stream = None
+        self.on_stop_screen_stream  = None
+        self.on_is_screen_streaming = None
         self._muted            = False
         self._current_file: str | None = None
         self._remote_overlay: RemoteKeyOverlay | None = None
         self._customize_overlay: CustomizeOverlay | None = None
+        self._details_overlay: FridayDetailsOverlay | None = None
 
         central = QWidget()
         central.setStyleSheet(f"background: {C.BG};")
@@ -3912,6 +4068,11 @@ class MainWindow(QMainWindow):
         self._state_sig.connect(self._apply_state)
         self._nn_pulse_sig.connect(self._neural_net.pulse)
         self._nn_fullwin_sig.connect(self._on_nn_fullwin)
+        try:
+            from core.screen_overlay import get_overlay
+            get_overlay().bind()
+        except Exception:
+            pass
         self._content_sig.connect(self._show_content)
         self._reconfig_sig.connect(self._show_setup)
         self._camera_sig.connect(self._show_camera_frame)
@@ -4257,6 +4418,24 @@ class MainWindow(QMainWindow):
             self._neural_net.resume()
             self._nn_anim_btn.setText("⏸  NEURAL NET")
         self._nn_anim_running = not self._nn_anim_running
+
+    def _toggle_details_overlay(self) -> None:
+        """Show or hide the compact FRIDAY v2 System Details overlay."""
+        cw = self.centralWidget()
+        if self._details_overlay is None:
+            self._details_overlay = FridayDetailsOverlay(cw)
+        if self._details_overlay.isVisible():
+            self._details_overlay.hide()
+            return
+        ow, oh = FridayDetailsOverlay._OW, FridayDetailsOverlay._OH
+        self._details_overlay.setGeometry(
+            max(10, (cw.width() - ow) // 2),
+            max(10, (cw.height() - oh) // 2),
+            min(ow, cw.width() - 20),
+            min(oh, cw.height() - 20),
+        )
+        self._details_overlay.raise_()
+        self._details_overlay.show()
 
     def _on_nn_fullwin(self, show: bool) -> None:
         """Slot: expand NN to full window (hide HUD) or restore split view.
@@ -4655,6 +4834,13 @@ class MainWindow(QMainWindow):
                 (cw.height() - oh) // 2,
                 ow, oh,
             )
+        if self._details_overlay and self._details_overlay.isVisible():
+            ow, oh = FridayDetailsOverlay._OW, FridayDetailsOverlay._OH
+            self._details_overlay.setGeometry(
+                (cw.width()  - ow) // 2,
+                (cw.height() - oh) // 2,
+                ow, oh,
+            )
         # Camera preview — bottom-right corner of the center/HUD area
         pw = _CameraPreview._W
         ph = self._cam_preview.height() or _CameraPreview._H
@@ -4741,7 +4927,22 @@ class MainWindow(QMainWindow):
             l.setStyleSheet(f"color: {color}; background: transparent;")
             return l
 
-        lay.addWidget(_badge(APP_VERSION, C.PRI_DIM))
+        self._version_btn = QPushButton(f"◈ {APP_VERSION}")
+        self._version_btn.setFont(QFont("Courier New", 8, QFont.Weight.Bold))
+        self._version_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._version_btn.setToolTip("FRIDAY v2 — Click to open system details")
+        self._version_btn.setStyleSheet(f"""
+            QPushButton {{
+                color: {C.PRI}; background: {C.PANEL2};
+                border: 1px solid {C.BORDER_B}; border-radius: 4px;
+                padding: 3px 8px;
+            }}
+            QPushButton:hover {{
+                background: {C.PRI_GHO}; border-color: {C.PRI}; color: {C.WHITE};
+            }}
+        """)
+        self._version_btn.clicked.connect(self._toggle_details_overlay)
+        lay.addWidget(self._version_btn)
         lay.addSpacing(8)
         self._drawer_btn = QPushButton("⚙")
         self._drawer_btn.setFixedSize(26, 26)
@@ -4886,6 +5087,24 @@ class MainWindow(QMainWindow):
         self._nn_anim_running = True  # starts resumed with the widget
         self._nn_anim_btn.clicked.connect(self._toggle_nn_animation)
         lay.addWidget(self._nn_anim_btn)
+        lay.addSpacing(4)
+
+        # Compact FRIDAY v2 system details button
+        self._details_btn = QPushButton("◈  FRIDAY DETAILS")
+        self._details_btn.setFont(QFont("Courier New", 7, QFont.Weight.Bold))
+        self._details_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._details_btn.setStyleSheet(f"""
+            QPushButton {{
+                color: {C.PRI}; background: {C.PANEL2};
+                border: 1px solid {C.BORDER_A}; border-radius: 3px;
+                padding: 5px 2px;
+            }}
+            QPushButton:hover {{
+                background: {C.PRI_GHO}; border-color: {C.PRI_DIM};
+            }}
+        """)
+        self._details_btn.clicked.connect(self._toggle_details_overlay)
+        lay.addWidget(self._details_btn)
         lay.addSpacing(4)
 
         lay.addStretch()
@@ -6765,6 +6984,21 @@ class FridayUI:
     def stop_camera_stream(self) -> None:
         """Thread-safe: stop the live camera feed."""
         self._win.stop_camera_stream()
+
+    def start_screen_stream(self) -> str:
+        if self._win.on_start_screen_stream:
+            return str(self._win.on_start_screen_stream() or "Live desktop vision started.")
+        return "Live desktop vision callback not bound."
+
+    def stop_screen_stream(self) -> str:
+        if self._win.on_stop_screen_stream:
+            return str(self._win.on_stop_screen_stream() or "Live desktop vision stopped.")
+        return "Live desktop vision callback not bound."
+
+    def is_screen_streaming(self) -> bool:
+        if self._win.on_is_screen_streaming:
+            return bool(self._win.on_is_screen_streaming())
+        return False
 
     @property
     def assistant_name(self) -> str:

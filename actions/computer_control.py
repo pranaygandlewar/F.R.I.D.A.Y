@@ -181,8 +181,16 @@ def _smart_type(text: str, clear_first: bool = True) -> str:
 def _click(x=None, y=None, button: str = "left", clicks: int = 1) -> str:
     _require_pyautogui()
     if x is not None and y is not None:
-        pyautogui.click(x, y, button=button, clicks=clicks)
-        return f"{'Double-c' if clicks == 2 else 'C'}licked ({x}, {y}) [{button}]"
+        ix, iy = int(x), int(y)
+        try:
+            from core.screen_overlay import get_overlay
+            ov = get_overlay()
+            ov.cursor_to(ix, iy, label="CLICK")
+            ov.click_pulse(ix, iy, color="amber" if button == "right" else "cyan")
+        except Exception:
+            pass
+        pyautogui.click(ix, iy, button=button, clicks=clicks)
+        return f"{'Double-c' if clicks == 2 else 'C'}licked ({ix}, {iy}) [{button}]"
     pyautogui.click(button=button, clicks=clicks)
     return f"Clicked at current position [{button}]"
 
@@ -319,24 +327,25 @@ def _screen_find(description: str) -> tuple[int, int] | None:
     try:
         from google import genai
         from google.genai import types as gtypes
+        import PIL.Image
 
         _require_pyautogui()
         w, h  = pyautogui.size()
         img   = pyautogui.screenshot()
+        img.thumbnail((1280, 800), PIL.Image.BILINEAR)
         buf   = io.BytesIO()
-        img.save(buf, format="PNG")
+        img.save(buf, format="JPEG", quality=85)
         image_bytes = buf.getvalue()
 
         prompt = (
-            f"This is a screenshot of a {w}×{h} pixel screen. "
-            f"Locate the UI element described as: '{description}'. "
-            f"Reply with ONLY the center coordinates as: x,y "
+            f"Locate the exact center of the UI element described as: '{description}'. "
+            f"Reply with ONLY normalized 0..1000 coordinates (where 0,0 is top-left and 1000,1000 is bottom-right) as: x,y "
             f"If the element is not visible, reply: NOT_FOUND"
         )
 
         from core import gemini
         response = gemini.call(
-            [gtypes.Part.from_bytes(data=image_bytes, mime_type="image/png"), prompt],
+            [gtypes.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"), prompt],
             tier=gemini.FAST, timeout_ms=20_000,
         )
         if response is None:
@@ -346,9 +355,15 @@ def _screen_find(description: str) -> tuple[int, int] | None:
         if "NOT_FOUND" in text.upper():
             return None
 
-        match = re.search(r"(\d+)\s*,\s*(\d+)", text)
+        match = re.search(r"(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)", text)
         if match:
-            return int(match.group(1)), int(match.group(2))
+            nx = float(match.group(1))
+            ny = float(match.group(2))
+            if nx <= 1000 and ny <= 1000:
+                px = max(0, min(w - 1, int(round(nx * w / 1000.0))))
+                py = max(0, min(h - 1, int(round(ny * h / 1000.0))))
+                return px, py
+            return int(round(nx)), int(round(ny))
 
     except Exception as e:
         print(f"[ComputerControl] ⚠️ screen_find failed: {e}")

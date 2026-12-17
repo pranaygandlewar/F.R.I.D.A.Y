@@ -698,6 +698,12 @@ class FridayLive:
         self.ui.on_wake_manual   = self._ui_wake_manual   # () -> toggle awake/asleep
         self.ui.on_wake_install  = self._ui_wake_install  # () -> (ok, msg)
 
+        # Skydive continuous desktop vision streaming hooks
+        self._screen_stream_on: bool = False
+        self.ui.on_start_screen_stream = self.start_screen_stream
+        self.ui.on_stop_screen_stream  = self.stop_screen_stream
+        self.ui.on_is_screen_streaming = lambda: self._screen_stream_on
+
     # ── Wake word: state machine ─────────────────────────────────────────────
 
     def _wake_state(self) -> dict:
@@ -959,6 +965,11 @@ class FridayLive:
 
     def interrupt(self) -> None:
         """Stop FRIDAY mid-speech: drain queued audio and open mic immediately."""
+        try:
+            from actions.skydive_agent import abort_skydive
+            abort_skydive("Interrupted by user.")
+        except Exception:
+            pass
         self._interrupted = True
         self._barge_in_blocks = 0
         q = self.audio_in_queue
@@ -998,6 +1009,56 @@ class FridayLive:
             ),
             self._loop
         )
+
+    def start_screen_stream(self) -> str:
+        self._screen_stream_on = True
+        print("[Skydive] 📺 Continuous desktop vision stream ENABLED")
+        return "Continuous live desktop video stream started."
+
+    def stop_screen_stream(self) -> str:
+        self._screen_stream_on = False
+        print("[Skydive] 📺 Continuous desktop vision stream STOPPED")
+        return "Continuous live desktop video stream stopped."
+
+    async def _run_screen_stream(self) -> None:
+        """Stream compact desktop video frames into Gemini Live when enabled."""
+        import io as _io
+        import mss as _mss
+        import PIL.Image as _PILImg
+        import numpy as _np
+
+        last_arr = None
+        last_sent = 0.0
+        while True:
+            await asyncio.sleep(0.85)
+            if not self._screen_stream_on or not self.session:
+                last_arr = None
+                continue
+            try:
+                def _grab():
+                    with _mss.mss() as sct:
+                        mon = sct.monitors[1] if len(sct.monitors) > 1 else sct.monitors[0]
+                        shot = sct.grab(mon)
+                        img = _PILImg.frombytes("RGB", shot.size, shot.rgb)
+                    img.thumbnail((1024, 640), _PILImg.BILINEAR)
+                    arr = _np.asarray(img.resize((160, 100)), dtype=_np.int16)
+                    buf = _io.BytesIO()
+                    img.save(buf, format="JPEG", quality=72, optimize=False)
+                    return buf.getvalue(), arr
+
+                jpg, arr = await asyncio.to_thread(_grab)
+                now = time.monotonic()
+                if last_arr is not None and (now - last_sent) < 4.0:
+                    diff = float(_np.mean(_np.abs(arr - last_arr)))
+                    if diff < 2.2:
+                        continue
+                last_arr = arr
+                last_sent = now
+                await self.session.send_realtime_input(
+                    video=types.Blob(data=jpg, mime_type="image/jpeg")
+                )
+            except Exception as _ss_err:
+                print(f"[Skydive] ⚠️  Screen stream frame error: {_ss_err}")
 
     def speak_error(self, tool_name: str, error: str):
         short = str(error)[:120]
@@ -2369,6 +2430,7 @@ class FridayLive:
                     tg.create_task(self._run_background_monitor())
                     tg.create_task(self._run_proactive_mode())
                     tg.create_task(self._run_sleep_watch())
+                    tg.create_task(self._run_screen_stream())
                     if self._dashboard:
                         tg.create_task(self._relay_phone_audio())
 
